@@ -9,6 +9,9 @@
 # démarre deux fois (`tools/smoke.mjs`). La version naît en BROUILLON (invisible des mises à jour) et n'est rendue
 # publique que si la fumée passe. Coût : ~10-15 min Windows par publication, gratuites ici (dépôt public). Remplace la
 # fumée Windows de la CI du dépôt privé (passée à la main : plus aucune minute privée à chaque envoi sur main).
+# Mise à jour Windows (12 déc. 2026) : la dernière version publique, installée pour tous les utilisateurs, est mise à
+# jour vers ce brouillon sans boîte « Retry » (`tests/mise-a-jour.ps1`). Coût : ~8 min Windows en parallèle de la
+# fumée, gratuites ici.
 #
 # Secrets attendus (Réglages du dépôt › Secrets and variables › Actions) :
 #   AHOME_SOURCE_REPO   « propriétaire/nom » du dépôt du code source
@@ -170,8 +173,36 @@ jobs:
         shell: pwsh
         run: node source/apps/desktop/tools/smoke.mjs $env:AHOME_EXE
 
+  mise-a-jour-windows:
+    # Mise à jour (12 déc. 2026) : une Ahome installée « pour tous les utilisateurs » (comme chez le propriétaire),
+    # avec un fichier du dossier tenu ouvert (l'ancien désinstallateur y échoue en code 2), passe de la dernière version
+    # publique à ce brouillon, lancée comme l'appli le fait. Bloquée (boîte « Retry ») ou ancien désinstallateur lancé :
+    # rouge, le brouillon reste invisible des mises à jour. Essai du 12 déc. : 0.1.54 et 0.1.55 bloquaient, 0.1.56 passe.
+    needs: construire
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Script d'essai (ce dépôt)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tests
+
+      - name: Dernière version publique et brouillon
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.construire.outputs.version }}
+        shell: bash
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern Ahome-Setup.exe --dir avant
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern Ahome-Setup.exe --dir nouvelle
+
+      - name: Mise à jour sans boîte « Retry »
+        shell: pwsh
+        run: ./tests/mise-a-jour.ps1 -Avant avant\Ahome-Setup.exe -Nouvelle nouvelle\Ahome-Setup.exe -Version ${{ needs.construire.outputs.version }}
+
   publier:
-    needs: [construire, fumee-windows]
+    needs: [construire, fumee-windows, mise-a-jour-windows]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

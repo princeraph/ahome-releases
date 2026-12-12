@@ -25,7 +25,9 @@ de synchro, un nom de famille, une donnée du foyer, un lien d’invitation rée
 1. Dans le code source : augmenter la version de l’appli (sinon la publication refuse).
 2. Ici : Actions › « Publier une version » › Run workflow (`ref` : `main` par défaut).
 3. Le workflow construit l’installateur depuis Linux, refuse si un contrôle échoue, crée la version en **brouillon**,
-   l’installe en silence sur Windows et démarre l’appli deux fois (fumée) ; seulement alors la version devient publique.
+   l’installe en silence sur Windows et démarre l’appli deux fois (fumée), et met à jour la dernière version publique
+   installée pour tous les utilisateurs vers ce brouillon, sans boîte « Retry » (`tests/mise-a-jour.ps1`) ; seulement alors
+   la version devient publique.
    Fumée rouge : le brouillon reste (invisible des mises à jour), retiré au prochain essai de la même version.
 
 Secrets attendus : `AHOME_SOURCE_REPO`, `AHOME_SOURCE_TOKEN` (lecture seule). Aucune commande ne les affiche.
