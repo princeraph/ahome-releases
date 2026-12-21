@@ -79,7 +79,8 @@ jobs:
           if draft=$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null); then
             if [ "$draft" = "true" ]; then
               echo "Brouillon v$VERSION d'un essai précédent : retiré."
-              gh release delete "v$VERSION" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+              # Sans --cleanup-tag : un brouillon n'a pas encore d'étiquette, et gh échouait en voulant la retirer (#89).
+              gh release delete "v$VERSION" --repo "$GITHUB_REPOSITORY" --yes
             else
               echo "::error::La version v$VERSION existe déjà. Augmentez la version dans le code source."
               exit 1
