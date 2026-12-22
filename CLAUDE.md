@@ -28,6 +28,8 @@ de synchro, un nom de famille, une donnée du foyer, un lien d’invitation rée
    l’installe en silence sur Windows et démarre l’appli deux fois (fumée), et met à jour la dernière version publique
    installée pour tous les utilisateurs vers ce brouillon, sans boîte « Retry » (`tests/mise-a-jour.ps1`) ; seulement alors
    la version devient publique.
+   Pour ne publier que du déjà vérifié : lancer d'abord avec `action` = « Vérifier seulement » (tout sauf rendre public),
+   puis « Publier la version vérifiée » (moins d'une minute ; refuse si le code a changé depuis).
    Fumée rouge : le brouillon reste (invisible des mises à jour), retiré au prochain essai de la même version.
 
 Secrets attendus : `AHOME_SOURCE_REPO`, `AHOME_SOURCE_TOKEN` (lecture seule). Aucune commande ne les affiche.
