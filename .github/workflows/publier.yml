@@ -13,6 +13,12 @@
 # jour vers ce brouillon sans boîte « Retry » (`tests/mise-a-jour.ps1`). Coût : ~8 min Windows en parallèle de la
 # fumée, gratuites ici.
 #
+# Répétition (21 déc. 2026, après sept publications rouges sur douze) : « Vérifier seulement » passe TOUTES les étapes,
+# sur les mêmes machines, sans rien rendre public ; le brouillon vert porte alors le commit vérifié dans son titre.
+# « Publier la version vérifiée » rend public ce brouillon-là, sans rien rejouer (moins d'une minute, aucun essai ne
+# peut donc y échouer) ; elle refuse si le code a changé depuis. Coût : les mêmes minutes, déplacées avant la
+# publication, gratuites ici.
+#
 # Secrets attendus (Réglages du dépôt › Secrets and variables › Actions) :
 #   AHOME_SOURCE_REPO   « propriétaire/nom » du dépôt du code source
 #   AHOME_SOURCE_TOKEN  jeton à grain fin, lecture seule du contenu de ce seul dépôt
@@ -25,6 +31,14 @@ on:
         description: Branche, étiquette ou commit du code source à publier
         required: true
         default: main
+      action:
+        description: Ce que fait ce passage
+        type: choice
+        options:
+          - Vérifier puis publier
+          - Vérifier seulement
+          - Publier la version vérifiée
+        default: Vérifier puis publier
 
 concurrency:
   group: publier
@@ -36,9 +50,11 @@ permissions:
 
 jobs:
   construire:
+    if: inputs.action != 'Publier la version vérifiée'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
+      commit: ${{ steps.version.outputs.commit }}
     timeout-minutes: 60
     steps:
       - name: Pages de ce dépôt (règle du lien d'invitation)
@@ -70,6 +86,7 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Refuser une version déjà publiée (un brouillon d'un essai raté est retiré)
         env:
@@ -203,6 +220,7 @@ jobs:
         run: ./tests/mise-a-jour.ps1 -Avant avant\Ahome-Setup.exe -Nouvelle nouvelle\Ahome-Setup.exe -Version ${{ needs.construire.outputs.version }}
 
   publier:
+    if: inputs.action == 'Vérifier puis publier'
     needs: [construire, fumee-windows, mise-a-jour-windows]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -212,3 +230,49 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.construire.outputs.version }}
         run: gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+
+  marquer-verifiee:
+    # Répétition verte : le titre du brouillon retient le commit vérifié (il redevient « Ahome <version> » à la publication).
+    if: inputs.action == 'Vérifier seulement'
+    needs: [construire, fumee-windows, mise-a-jour-windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Brouillon v${{ needs.construire.outputs.version }} vérifié, prêt à publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.construire.outputs.version }}
+          COMMIT: ${{ needs.construire.outputs.commit }}
+        run: gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft --title "Ahome $VERSION (vérifiée $COMMIT)"
+
+  publier-verifiee:
+    if: inputs.action == 'Publier la version vérifiée'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Version et commit du code source (seul fichier lu)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.AHOME_SOURCE_REPO }}
+          token: ${{ secrets.AHOME_SOURCE_TOKEN }}
+          ref: ${{ inputs.ref }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: apps/desktop/package.json
+          sparse-checkout-cone-mode: false
+
+      - name: Rendre publique la version vérifiée
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version source/apps/desktop/package.json)
+          commit=$(git -C source rev-parse HEAD)
+          if ! etat=$(gh release view "v$version" --repo "$GITHUB_REPOSITORY" --json isDraft,name --jq '"\(.isDraft) \(.name)"'); then
+            echo "::error::Aucun brouillon v$version : lancez d'abord « Vérifier seulement »."
+            exit 1
+          fi
+          if [ "$etat" != "true Ahome $version (vérifiée $commit)" ]; then
+            echo "::error::v$version n'est pas un brouillon vérifié pour l'état actuel du code (déjà publiée, vérification rouge, ou code changé depuis). Lancez « Vérifier seulement »."
+            exit 1
+          fi
+          gh release edit "v$version" --repo "$GITHUB_REPOSITORY" --title "Ahome $version" --draft=false --latest
