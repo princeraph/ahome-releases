@@ -59,6 +59,21 @@ test('les pages : rien de chargé d’ailleurs, CSP stricte, aucun référent, l
   assert.match(lire('index.html'), /href="https:\/\/github\.com\/princeraph\/ahome-releases\/releases\/latest\/download\/Ahome-Setup\.exe"/);
 });
 
+test('la page de téléchargement : tout est dans les deux langues, et chaque fichier cité existe', () => {
+  const html = lire('index.html');
+  // Après chaque élément français vient son jumeau anglais, de la même balise.
+  const langues = [...html.matchAll(/<(\w+) class="(?:[^"]* )?(fr|en)"/g)].map((m) => [m[1], m[2]]);
+  assert.ok(langues.length > 100);
+  for (let i = 0; i < langues.length; i += 2) {
+    assert.deepEqual([langues[i], langues[i + 1]], [[langues[i][0], 'fr'], [langues[i][0], 'en']], `paire ${i / 2 + 1}`);
+  }
+  for (const page of ['index.html', 'rejoindre.html', 'style.css', 'accueil.css']) {
+    for (const [, f] of lire(page).matchAll(/(?:\s(?:src|srcset|href)="|url\(')([\w./-]+\.\w+)["']/g)) {
+      assert.ok(existsSync(join(racine, f)), `${page} : ${f} absent`);
+    }
+  }
+});
+
 const SOURCE = process.env.AHOME_SOURCE;
 
 test('la règle de l’appli (AHOME_SOURCE) : mêmes verdicts, mêmes cas', { skip: !SOURCE && 'AHOME_SOURCE absent' }, async () => {

@@ -3,42 +3,273 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- Rien n'est chargé d'ailleurs : polices, images et script viennent de ce dépôt. Les deux langues sont dans la page
+       (classes « fr » et « en ») ; langue.js choisit laquelle paraît. Sans JavaScript, la page reste en français. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Télécharger Ahome</title>
-  <meta name="description" content="Téléchargez Ahome pour Windows, l’appli qui réunit l’argent, les repas, les projets et les documents du foyer.">
+  <meta name="color-scheme" content="light dark">
+  <title>Ahome · Télécharger pour Windows</title>
+  <meta name="description" content="L’argent, les repas, les projets et les papiers du foyer dans une appli pour Windows que vous partagez. Vos données restent sur vos ordinateurs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ahome · Toute la maison, au même endroit">
+  <meta property="og:description" content="L’argent, les repas, les projets et les papiers du foyer dans une appli pour Windows que vous partagez.">
+  <meta property="og:image" content="https://princeraph.github.io/ahome-releases/img/today-fr-dark.webp">
+  <link rel="icon" href="img/icone-64.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
+  <script src="langue.js"></script>
 </head>
-<body>
-  <main>
-    <div class="brand"><span class="lg" aria-hidden="true">A</span><b>Ahome</b></div>
-    <h1>Votre foyer, sur votre ordinateur</h1>
-    <p class="lede">L’argent, les repas, les projets et les documents du foyer, partagés entre ses membres. Vos données restent chiffrées sur vos ordinateurs, et la synchronisation est chiffrée de bout en bout.</p>
+<body class="accueil">
+  <a class="skip" href="#contenu"><span class="fr">Aller au contenu</span><span class="en">Skip to content</span></a>
 
-    <section class="card" aria-labelledby="dl">
-      <h2 id="dl">Télécharger</h2>
-      <a class="btn" href="https://github.com/princeraph/ahome-releases/releases/latest/download/Ahome-Setup.exe">Télécharger Ahome pour Windows</a>
-      <p class="hint">Ce lien donne toujours la dernière version. Ensuite, Ahome se met à jour toute seule et vous propose de redémarrer quand une nouvelle version est prête.</p>
-      <div class="note">
-        <p><b>L’installateur n’est pas signé.</b> Windows affichera peut-être « Windows a protégé votre ordinateur ». Cliquez alors sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.</p>
+  <header class="hero">
+    <div class="wrap top">
+      <span class="wordmark">Ahome</span>
+      <button id="langue" type="button" hidden><span class="fr">English</span><span class="en">Français</span></button>
+    </div>
+    <div class="wrap intro">
+      <h1><span class="fr">Toute la maison, au même endroit.</span><span class="en">Your whole home, in one place.</span></h1>
+      <p class="lede fr">L’argent, les repas, les projets et les papiers du foyer, dans une appli pour Windows que vous partagez. Vos données restent sur vos ordinateurs.</p>
+      <p class="lede en">Money, meals, projects and paperwork, in one Windows app you share. Your data stays on your own computers.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/princeraph/ahome-releases/releases/latest/download/Ahome-Setup.exe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span class="fr">Télécharger pour Windows</span><span class="en">Download for Windows</span></a>
+        <a class="btn ghost" href="#installation"><span class="fr">Voir l’installation</span><span class="en">See how to install</span></a>
       </div>
-    </section>
+      <p class="small fr">On vous a envoyé une invitation ? Ouvrez plutôt le lien reçu.</p>
+      <p class="small en">Did someone invite you? Open the link you received instead.</p>
+    </div>
+  </header>
 
-    <section class="card" aria-labelledby="inv">
-      <h2 id="inv">Vous avez reçu une invitation ?</h2>
-      <p>Ouvrez le lien reçu. La page vous aide à installer Ahome, puis à rejoindre le foyer.</p>
-    </section>
+  <main id="contenu">
+    <div class="wrap shot first">
+      <picture class="fr">
+        <source srcset="img/today-fr-light.webp" media="(prefers-color-scheme: light)">
+        <img src="img/today-fr-dark.webp" width="1920" height="1333" loading="lazy" alt="L’écran Aujourd’hui d’Ahome : le souper de ce soir, ce qui s’en vient, les mots du foyer, la semaine et la prochaine étape d’un projet.">
+      </picture>
+      <picture class="en">
+        <source srcset="img/today-en-light.webp" media="(prefers-color-scheme: light)">
+        <img src="img/today-en-dark.webp" width="1920" height="1333" loading="lazy" alt="Ahome’s Today screen: tonight’s dinner, what’s coming up, the household’s notes, the week and the next step of a project.">
+      </picture>
+    </div>
 
-    <section class="card" aria-labelledby="req">
-      <h2 id="req">Configuration requise</h2>
-      <ul class="req">
-        <li>Windows 10 ou Windows 11, 64 bits (x64)</li>
-        <li>Environ 400 Mo d’espace libre</li>
-        <li>Une connexion Internet pour la synchronisation du foyer et les mises à jour</li>
+    <section id="fonctions" class="wrap" aria-labelledby="t-fonctions">
+      <h2 id="t-fonctions"><span class="fr">Ce que vous tenez ensemble.</span><span class="en">What you run together.</span></h2>
+      <article class="feature">
+        <div class="text">
+          <p class="label"><span class="fr">Finances</span><span class="en">Finances</span></p>
+          <h3><span class="fr">Où va l’argent, sans tableur.</span><span class="en">Where the money goes, without a spreadsheet.</span></h3>
+          <p class="fr">Comptes, dépenses, budget et valeur nette de tout le foyer. Reliez vos banques ou importez vos relevés. Ahome classe les dépenses qu’elle reconnaît et vous demande pour les autres.</p>
+          <p class="en">Accounts, spending, budget and net worth for the whole household. Connect your banks or import your statements. Ahome sorts the spending it recognises and asks you about the rest.</p>
+        </div>
+        <div class="shot">
+          <picture class="fr">
+            <source srcset="img/finances-fr-light.webp" media="(prefers-color-scheme: light)">
+            <img src="img/finances-fr-dark.webp" width="1440" height="810" loading="lazy" alt="Le tableau de bord des finances : la valeur nette sur un an, les entrées et les sorties des six derniers mois.">
+          </picture>
+          <picture class="en">
+            <source srcset="img/finances-en-light.webp" media="(prefers-color-scheme: light)">
+            <img src="img/finances-en-dark.webp" width="1440" height="810" loading="lazy" alt="The finance dashboard: net worth over a year, and money in and out over the last six months.">
+          </picture>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="text">
+          <p class="label"><span class="fr">Cuisine</span><span class="en">Kitchen</span></p>
+          <h3><span class="fr">Ce soir, on mange quoi ?</span><span class="en">What’s for dinner?</span></h3>
+          <p class="fr">Planifiez les soupers de la semaine et gardez vos recettes, à partir d’un lien ou d’une photo. Ajoutez ce qui manque à l’épicerie, et voyez quel magasin revient le moins cher.</p>
+          <p class="en">Plan the week’s dinners and keep your recipes, from a link or a photo. Add what’s missing to the groceries, and see which store costs least.</p>
+        </div>
+        <div class="shot">
+          <picture class="fr">
+            <source srcset="img/kitchen-fr-light.webp" media="(prefers-color-scheme: light)">
+            <img src="img/kitchen-fr-dark.webp" width="1440" height="810" loading="lazy" alt="La semaine dans Cuisine : un souper par soir, et la recette de ce soir avec ses ingrédients.">
+          </picture>
+          <picture class="en">
+            <source srcset="img/kitchen-en-light.webp" media="(prefers-color-scheme: light)">
+            <img src="img/kitchen-en-dark.webp" width="1440" height="810" loading="lazy" alt="The week in Kitchen: one dinner a night, and tonight’s recipe with its ingredients.">
+          </picture>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="text">
+          <p class="label"><span class="fr">Projets</span><span class="en">Projects</span></p>
+          <h3><span class="fr">Les grands projets, une étape à la fois.</span><span class="en">Big projects, one step at a time.</span></h3>
+          <p class="fr">Une rénovation, un voyage, une voiture : chaque projet a ses étapes, ses dates et son budget. Vous voyez ce qui est payé et ce qu’il reste.</p>
+          <p class="en">A renovation, a trip, a car: each project has its steps, dates and budget. You see what’s paid and what’s left.</p>
+        </div>
+        <div class="shot">
+          <picture class="fr">
+            <source srcset="img/projects-fr-light.webp" media="(prefers-color-scheme: light)">
+            <img src="img/projects-fr-dark.webp" width="1440" height="810" loading="lazy" alt="Le projet « Rénover la salle de bain » : trois étapes sur six, le budget et la fin prévue.">
+          </picture>
+          <picture class="en">
+            <source srcset="img/projects-en-light.webp" media="(prefers-color-scheme: light)">
+            <img src="img/projects-en-dark.webp" width="1440" height="810" loading="lazy" alt="The “Renovate the bathroom” project: three of six steps done, the budget and the planned end.">
+          </picture>
+        </div>
+      </article>
+      <ul class="grid">
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          <h3><span class="fr">À venir</span><span class="en">Upcoming</span></h3>
+          <p class="fr">Factures, abonnements, échéances et rendez-vous sur un même calendrier, avec des rappels.</p>
+          <p class="en">Bills, subscriptions, deadlines and appointments on one calendar, with reminders.</p>
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
+          <h3><span class="fr">Documents</span><span class="en">Documents</span></h3>
+          <p class="fr">Passeports, garanties et contrats au même endroit. Ahome vous prévient avant qu’ils expirent.</p>
+          <p class="en">Passports, warranties and contracts in one place. Ahome tells you before they expire.</p>
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          <h3><span class="fr">Le mur</span><span class="en">The wall</span></h3>
+          <p class="fr">Des photos et des mots laissés l’un pour l’autre. Une photo du mur ouvre votre journée.</p>
+          <p class="en">Photos and notes left for each other. A photo from the wall opens your day.</p>
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 5.1A10.7 10.7 0 0 1 21.9 11.7a1 1 0 0 1 0 .7 10.8 10.8 0 0 1-1.4 2.5"/><path d="M14.1 14.2a3 3 0 0 1-4.2-4.2"/><path d="M17.5 17.5a10.8 10.8 0 0 1-15.4-5.1 1 1 0 0 1 0-.7 10.8 10.8 0 0 1 4.4-5.1"/><path d="m2 2 20 20"/></svg>
+          <h3><span class="fr">Du privé, si vous voulez</span><span class="en">Private when you want</span></h3>
+          <p class="fr">Une dépense, un projet ou un document peut rester privé. Les autres membres ne le voient pas.</p>
+          <p class="en">A purchase, a project or a document can stay private. Other members don’t see it.</p>
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <h3><span class="fr">Tout retrouver</span><span class="en">Find anything</span></h3>
+          <p class="fr"><kbd>Ctrl</kbd> <kbd>K</kbd> cherche dans tout le foyer : une dépense, une recette, un papier.</p>
+          <p class="en"><kbd>Ctrl</kbd> <kbd>K</kbd> searches the whole household: a purchase, a recipe, a document.</p>
+        </li>
+        <li>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <h3><span class="fr">Un assistant facultatif</span><span class="en">An optional assistant</span></h3>
+          <p class="fr">Posez une question sur votre budget ou vos repas. Il tourne sur votre ordinateur ou en ligne, au choix.</p>
+          <p class="en">Ask about your budget or your meals. It runs on your computer or online, your choice.</p>
+        </li>
       </ul>
     </section>
 
-    <footer><a href="https://github.com/princeraph/ahome-releases/releases">Toutes les versions d’Ahome</a></footer>
+    <section id="confidentialite" class="wrap" aria-labelledby="t-conf">
+      <div class="panel">
+        <h2 id="t-conf"><span class="fr">Votre foyer reste chez vous.</span><span class="en">Your household stays yours.</span></h2>
+        <ul>
+          <li>
+            <h3><span class="fr">Sur vos ordinateurs</span><span class="en">On your computers</span></h3>
+            <p class="fr">Chaque ordinateur du foyer garde une copie complète et chiffrée. Ahome s’ouvre et fonctionne sans Internet.</p>
+            <p class="en">Each computer in the household keeps a full, encrypted copy. Ahome opens and works without the internet.</p>
+          </li>
+          <li>
+            <h3><span class="fr">Une synchro illisible pour les autres</span><span class="en">Sync no one else can read</span></h3>
+            <p class="fr">Vos données sont chiffrées avant de partir. Le serveur qui relie vos ordinateurs les transporte sans pouvoir les lire.</p>
+            <p class="en">Your data is encrypted before it leaves. The server that links your computers carries it without being able to read it.</p>
+          </li>
+          <li>
+            <h3><span class="fr">Une phrase de 12 mots</span><span class="en">A 12-word phrase</span></h3>
+            <p class="fr">Elle vous redonne accès à votre foyer sur un nouvel ordinateur. Notez-la sur papier : personne ne peut la retrouver pour vous.</p>
+            <p class="en">It gets you back into your household on a new computer. Write it down on paper: no one can recover it for you.</p>
+          </li>
+          <li>
+            <h3><span class="fr">Les services extérieurs, seulement si vous les activez</span><span class="en">Outside services, only if you turn them on</span></h3>
+            <p class="fr">La connexion bancaire passe par SimpleFIN. L’assistant en ligne envoie vos questions au fournisseur que vous choisissez. Les deux sont éteints au départ.</p>
+            <p class="en">Bank connections go through SimpleFIN. The online assistant sends your questions to the provider you choose. Both are off to begin with.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="installation" class="wrap" aria-labelledby="t-inst">
+      <h2 id="t-inst"><span class="fr">L’installer, en quatre étapes.</span><span class="en">Four steps to install.</span></h2>
+      <p class="lede fr">La première fois, Windows affiche un avertissement bleu. C’est attendu.</p>
+      <p class="lede en">The first time, Windows shows a blue warning. That’s expected.</p>
+      <ol class="etapes">
+        <li>
+          <div class="scene" aria-hidden="true"><div class="win"><span class="file"></span><span>Ahome-Setup.exe<br><u><span class="fr">Ouvrir le fichier</span><span class="en">Open file</span></u></span></div></div>
+          <h3><span class="fr">Ouvrez le fichier téléchargé</span><span class="en">Open the downloaded file</span></h3>
+          <p class="fr"><b>Ahome-Setup.exe</b> est dans votre dossier Téléchargements.</p>
+          <p class="en"><b>Ahome-Setup.exe</b> is in your Downloads folder.</p>
+        </li>
+        <li>
+          <div class="scene" aria-hidden="true"><div class="win shield"><strong><span class="fr">Windows a protégé votre ordinateur</span><span class="en">Windows protected your PC</span></strong><u><span class="fr">Informations complémentaires</span><span class="en">More info</span></u><i><span class="fr">Exécuter quand même</span><span class="en">Run anyway</span></i></div></div>
+          <h3><span class="fr">Passez l’avertissement bleu</span><span class="en">Get past the blue warning</span></h3>
+          <p class="fr">Cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.</p>
+          <p class="en">Click <b>More info</b>, then <b>Run anyway</b>.</p>
+        </li>
+        <li>
+          <div class="scene" aria-hidden="true"><div class="win col"><strong class="serif"><span class="fr">Installer Ahome</span><span class="en">Install Ahome</span></strong><i><span class="fr">Installer</span><span class="en">Install</span></i></div></div>
+          <h3><span class="fr">Installez</span><span class="en">Install</span></h3>
+          <p class="fr">Cliquez sur <b>Installer</b>. Aucun droit d’administrateur n’est demandé.</p>
+          <p class="en">Click <b>Install</b>. No administrator rights are needed.</p>
+        </li>
+        <li>
+          <div class="scene" aria-hidden="true"><div class="win col"><strong class="serif"><span class="fr">Ahome est installée</span><span class="en">Ahome is installed</span></strong><i><span class="fr">Ouvrir Ahome</span><span class="en">Open Ahome</span></i></div></div>
+          <h3><span class="fr">Ouvrez Ahome</span><span class="en">Open Ahome</span></h3>
+          <p class="fr">Elle est aussi dans le menu Démarrer. Ensuite, elle se met à jour toute seule.</p>
+          <p class="en">It is also in the Start menu. After that, it updates itself.</p>
+        </li>
+      </ol>
+      <div class="ensuite">
+        <div>
+          <h3><span class="fr">Vous êtes la première personne</span><span class="en">You’re the first one</span></h3>
+          <p class="fr">Créez le foyer. Pour inviter quelqu’un, ouvrez Réglages › Foyer › <b>Inviter un membre</b>, puis envoyez-lui le lien.</p>
+          <p class="en">Create the household. To invite someone, open Settings › Household › <b>Invite a member</b>, then send them the link.</p>
+        </div>
+        <div>
+          <h3><span class="fr">On vous a envoyé un lien</span><span class="en">Someone sent you a link</span></h3>
+          <p class="fr">Ouvrez-le sur votre ordinateur. La page vous guide pour installer Ahome et rejoindre le foyer.</p>
+          <p class="en">Open it on your computer. The page walks you through installing Ahome and joining the household. It is in French for now.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="wrap deux" aria-labelledby="t-faq">
+      <h2 id="t-faq">Questions</h2>
+      <div>
+        <details>
+          <summary><span class="fr">Faut-il créer un compte ?</span><span class="en">Do I need an account?</span></summary>
+          <p class="fr">Non. Vous donnez un nom à votre foyer et votre prénom, puis vous notez votre phrase de 12 mots. Plus tard, vous pouvez ajouter une connexion par courriel, si vous le voulez.</p>
+          <p class="en">No. You name your household, enter your first name and write down your 12-word phrase. Later, you can add email sign-in if you want it.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Faut-il relier ma banque ?</span><span class="en">Do I have to connect my bank?</span></summary>
+          <p class="fr">Non. SimpleFIN est un service séparé et payant, qui lit vos comptes pour Ahome. Vous pouvez aussi importer vos relevés ou entrer vos dépenses à la main.</p>
+          <p class="en">No. SimpleFIN is a separate, paid service that reads your accounts for Ahome. You can also import your statements or enter spending by hand.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Et si je perds mon ordinateur ?</span><span class="en">What if I lose my computer?</span></summary>
+          <p class="fr">Installez Ahome sur un autre, entrez vos 12 mots, et votre foyer revient par la synchro.</p>
+          <p class="en">Install Ahome on another one, enter your 12 words, and your household comes back through sync.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Pourquoi Windows affiche-t-il un avertissement ?</span><span class="en">Why does Windows show a warning?</span></summary>
+          <p class="fr">Ahome n’a pas encore de certificat d’éditeur, et Windows prévient pour toute appli qu’il ne reconnaît pas. Si vous l’avez téléchargée depuis cette page, vous pouvez continuer.</p>
+          <p class="en">Ahome doesn’t have a publisher certificate yet, and Windows warns about any app it doesn’t recognise. If you downloaded it from this page, you can continue.</p>
+        </details>
+        <details>
+          <summary><span class="fr">Mac, téléphone ?</span><span class="en">Mac, phone?</span></summary>
+          <p class="fr">Pas pour l’instant. Il faut Windows 10 ou 11, 64 bits, et environ 400 Mo d’espace libre.</p>
+          <p class="en">Not for now. You need 64-bit Windows 10 or 11, and about 400 MB of free space.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap fin">
+      <h2><span class="fr">Ahome veut dire « maison ».</span><span class="en">Ahome means “home”.</span></h2>
+      <p class="lede fr">C’est du mina, une langue parlée au Togo et au Bénin.</p>
+      <p class="lede en">It’s Mina, a language spoken in Togo and Benin.</p>
+      <a class="btn" href="https://github.com/princeraph/ahome-releases/releases/latest/download/Ahome-Setup.exe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span class="fr">Télécharger pour Windows</span><span class="en">Download for Windows</span></a>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <span>Ahome</span>
+    <a href="https://github.com/princeraph/ahome-releases/releases"><span class="fr">Toutes les versions</span><span class="en">All versions</span></a>
+  </footer>
+
+  <nav class="dock" aria-label="Sections">
+    <a href="#fonctions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span class="t"><span class="fr">Fonctions</span><span class="en">Features</span></span></a>
+    <a href="#confidentialite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="t"><span class="fr">Confidentialité</span><span class="en">Privacy</span></span></a>
+    <a href="#installation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span class="t"><span class="fr">Installation</span><span class="en">Install</span></span></a>
+    <a href="#questions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="t"><span class="fr">Questions</span><span class="en">Questions</span></span></a>
+    <a class="go" href="https://github.com/princeraph/ahome-releases/releases/latest/download/Ahome-Setup.exe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span><span class="fr">Télécharger</span><span class="en">Download</span></span></a>
+  </nav>
 </body>
 </html>

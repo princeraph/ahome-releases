@@ -175,7 +175,7 @@ jobs:
         shell: bash
         run: gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern Ahome-Setup.exe --dir installeur
 
-      - name: Installation silencieuse (par utilisateur, comme chez Prince et Olivia)
+      - name: Installation silencieuse (par utilisateur)
         shell: pwsh
         run: |
           $p = Start-Process -FilePath installeur\Ahome-Setup.exe -ArgumentList '/S' -Wait -PassThru
